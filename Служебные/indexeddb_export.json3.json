@@ -1,0 +1,184 @@
+{
+  "Accessories": [
+    {
+      "article": "760 002",
+      "name": "Рама",
+      "category": "Профиль",
+      "width": 64,
+      "dearth": 76,
+      "grooveOffset": 0,
+      "unit": "м",
+      "noColor": 0,
+      "white": 100,
+      "both_sides": 150,
+      "outside": 200,
+      "inside": 250,
+      "manufacturer": "",
+      "id": 1
+    },
+    {
+      "article": "761 000",
+      "name": "Створка",
+      "category": "Профиль",
+      "width": 68,
+      "dearth": 76,
+      "grooveOffset": 19,
+      "unit": "мм",
+      "noColor": 0,
+      "white": 100,
+      "both_sides": 0,
+      "outside": 0,
+      "inside": 0,
+      "manufacturer": "",
+      "id": 2
+    },
+    {
+      "article": "762 006",
+      "name": "Импост",
+      "category": "Профиль",
+      "width": 90,
+      "dearth": 76,
+      "grooveOffset": 0,
+      "unit": "мм",
+      "noColor": 0,
+      "white": 100,
+      "both_sides": 0,
+      "outside": 0,
+      "inside": 0,
+      "manufacturer": "",
+      "id": 3
+    },
+    {
+      "article": "Ручка ПВХ",
+      "name": "Ручка ПВХ",
+      "category": "Фурнитура",
+      "width": 0,
+      "dearth": 0,
+      "grooveOffset": 0,
+      "unit": "шт",
+      "noColor": 0,
+      "white": 100,
+      "both_sides": 0,
+      "outside": 0,
+      "inside": 0,
+      "manufacturer": "",
+      "id": 4
+    },
+    {
+      "article": "СА 6 х 13",
+      "name": "СА 6 х 13",
+      "category": "Саморезы",
+      "width": 0,
+      "dearth": 0,
+      "grooveOffset": 0,
+      "unit": "шт",
+      "noColor": 0,
+      "white": 0,
+      "both_sides": 0,
+      "outside": 0,
+      "inside": 0,
+      "manufacturer": "",
+      "id": 5
+    },
+    {
+      "article": "СП 24",
+      "name": "Стеклопакет 24",
+      "category": "Стеклопакеты",
+      "width": 0,
+      "dearth": 24,
+      "grooveOffset": 0,
+      "unit": "м",
+      "noColor": 0,
+      "white": 0,
+      "both_sides": 0,
+      "outside": 0,
+      "inside": 0,
+      "manufacturer": "",
+      "id": 6
+    }
+  ],
+  "Colors": [
+    {
+      "name": "Белый",
+      "type": "white",
+      "color": "#ffffff",
+      "id": 1
+    },
+    {
+      "name": "Кремовый",
+      "type": "both_sides",
+      "color": "color(display-p3 0.932459 0.910733 0.839319)",
+      "id": 2
+    },
+    {
+      "name": "Антрацит",
+      "type": "outside",
+      "color": "color(display-p3 0.219312 0.234673 0.252924)",
+      "id": 3
+    }
+  ],
+  "Window": [
+    {
+      "article": "Окно",
+      "name": "GreenEvolution",
+      "category": "GreenEvolution",
+      "system": "2л",
+      "width": 1500,
+      "height": 1500,
+      "color": 3,
+      "frameId": 1,
+      "sashId": 2,
+      "impostId": 3,
+      "shtulpId": 3,
+      "fillingId": 6,
+      "hardwareId": 0,
+      "accessories": [],
+      "price": 0,
+      "createdAt": "2026-05-26T18:37:48.410Z",
+      "updatedAt": "2026-05-26T18:37:48.410Z",
+      "image": "data:image/svg+xml;base64,PHN2ZyBpZD0id2luZG93LXByb2plY3QiIGNsYXNzPSJ3LWZ1bGwgbWF4LWgtWzcwMHB4XSBvdmVyZmxvdy12aXNpYmxlIiB2aWV3Qm94PSIwIDAgMTgyOCAxODI4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxpbWFnZSB4PSItMTUwIiB5PSItMTUwIiBocmVmPSIuL2ltZy9iZy13bmRvdy5wbmciIHdpZHRoPSIyMDc4IiBoZWlnaHQ9IjIwNzgiLz48ZyBmaWxsPSJjb2xvcihkaXNwbGF5LXAzIDAuMjE5MzEyIDAuMjM0NjczIDAuMjUyOTI0KSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0wLDAgTDE2MjgsMCBMMTU2NCw2NCBMNjQsNjQgWiIvPjxwYXRoIGQ9Ik0wLDE2MjggTDE2MjgsMTYyOCBMMTU2NCwxNTY0IEw2NCwxNTY0IFoiLz48cGF0aCBkPSJNMCwwIEw2NCw2NCBMNjQsMTU2NCBMMCwxNjI4IFoiLz48cGF0aCBkPSJNMTYyOCwwIEwxNTY0LDY0IEwxNTY0LDE1NjQgTDE2MjgsMTYyOCBaIi8+PC9nPjxnPjxyZWN0IHg9IjEwNjQiIHk9IjY0IiB3aWR0aD0iOTAiIGhlaWdodD0iMTUwMCIgZmlsbD0iY29sb3IoZGlzcGxheS1wMyAwLjIxOTMxMiAwLjIzNDY3MyAwLjI1MjkyNCkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxIiBjbGFzcz0iY3Vyc29yLW1vdmUgaG92ZXI6YnJpZ2h0bmVzcy05NSB0cmFuc2l0aW9uLWFsbCIvPjxnPjxyZWN0IHg9IjY0IiB5PSI2NCIgd2lkdGg9Ijk5OS45OTk5OTk5OTk5OTk5IiBoZWlnaHQ9IjE1MDAiIGZpbGw9IiM3REQzRkMiIGZpbGwtb3BhY2l0eT0iMC4yIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMSIgY2xhc3M9ImN1cnNvci1wb2ludGVyIGhvdmVyOmZpbGwtc2t5LTEwMCAiLz48ZyBjbGFzcz0ic2FzaC1jb21wb25lbnQiIHN0eWxlPSJwb2ludGVyLWV2ZW50czogbm9uZTsiPjxnIGZpbHRlcj0idXJsKCNzaGFkb3cpIiBmaWxsPSJjb2xvcihkaXNwbGF5LXAzIDAuMjE5MzEyIDAuMjM0NjczIDAuMjUyOTI0KSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTQwLDQwIEwxMDg4LDQwIEwxMDI4LDEwMCBMMTAwLDEwMCBaIi8+PHBhdGggZD0iTTQwLDE1ODggTDEwODgsMTU4OCBMMTAyOCwxNTI4IEwxMDAsMTUyOCBaIi8+PHBhdGggZD0iTTQwLDQwIEwxMDAsMTAwIEwxMDAsMTUyOCBMNDAsMTU4OCBaIi8+PHBhdGggZD0iTTEwODgsNDAgTDEwMjgsMTAwIEwxMDI4LDE1MjggTDEwODgsMTU4OCBaIi8+PC9nPjxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iOTI4IiBoZWlnaHQ9IjE0MjgiIGZpbGw9IiM3REQzRkMiIGZpbGwtb3BhY2l0eT0iMC40IiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGcgZmlsbD0iI0NCRDVFMSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEiPjxyZWN0IHg9IjM0IiB5PSIxMDAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NSIgcng9IjEiLz48cmVjdCB4PSIzNCIgeT0iMTQ4MyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ1IiByeD0iMSIvPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiIG9wYWNpdHk9IjAuNiI+PHBhdGggZD0iTTEwMCwxMDAgJiN4QTsgICAgICAgICAgICAgICAgICAgICAgICAgIEwxMDI4LDgxNCAmI3hBOyAgICAgICAgICAgICAgICAgICAgICAgICAgTDEwMCwxNTI4Ii8+PHBhdGggZD0iTTEwMCwxNTI4IEw1NjQsMTAwIEwxMDI4LDE1MjgiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA1OCwgODE0KSI+PHJlY3QgeD0iLTE1IiB5PSItMTgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI3MCIgcng9IjIiIGZpbGw9IiNGOEZBRkMiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHJlY3QgeD0iLTEwIiB5PSI1IiB3aWR0aD0iMjAiIGhlaWdodD0iMTAwIiByeD0iMiIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEiLz48L2c+PC9nPjwvZz48Zz48cmVjdCB4PSIxMTQ0IiB5PSI2NCIgd2lkdGg9IjQyMC4wMDAwMDAwMDAwMDAxIiBoZWlnaHQ9IjE1MDAiIGZpbGw9IiM3REQzRkMiIGZpbGwtb3BhY2l0eT0iMC4yIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMSIgY2xhc3M9ImN1cnNvci1wb2ludGVyIGhvdmVyOmZpbGwtc2t5LTEwMCAiLz48ZyBjbGFzcz0ic2FzaC1jb21wb25lbnQiIHN0eWxlPSJwb2ludGVyLWV2ZW50czogbm9uZTsiPjxnIGZpbHRlcj0idXJsKCNzaGFkb3cpIiBmaWxsPSJjb2xvcihkaXNwbGF5LXAzIDAuMjE5MzEyIDAuMjM0NjczIDAuMjUyOTI0KSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0iTTExMjAsNDAgTDE1ODgsNDAgTDE1MjgsMTAwIEwxMTgwLDEwMCBaIi8+PHBhdGggZD0iTTExMjAsMTU4OCBMMTU4OCwxNTg4IEwxNTI4LDE1MjggTDExODAsMTUyOCBaIi8+PHBhdGggZD0iTTExMjAsNDAgTDExODAsMTAwIEwxMTgwLDE1MjggTDExMjAsMTU4OCBaIi8+PHBhdGggZD0iTTE1ODgsNDAgTDE1MjgsMTAwIEwxNTI4LDE1MjggTDE1ODgsMTU4OCBaIi8+PC9nPjxyZWN0IHg9IjExODAiIHk9IjEwMCIgd2lkdGg9IjM0OC4wMDAwMDAwMDAwMDAxIiBoZWlnaHQ9IjE0MjgiIGZpbGw9IiM3REQzRkMiIGZpbGwtb3BhY2l0eT0iMC40IiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGcgZmlsbD0iI0NCRDVFMSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEiPjxyZWN0IHg9IjE1ODIiIHk9IjEwMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ1IiByeD0iMSIvPjxyZWN0IHg9IjE1ODIiIHk9IjE0ODMiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NSIgcng9IjEiLz48L2c+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0IiBvcGFjaXR5PSIwLjYiPjxwYXRoIGQ9Ik0xNTI4LDEwMCAmI3hBOyAgICAgICAgICAgICAgICAgICAgICAgICAgTDExODAsODE0ICYjeEE7ICAgICAgICAgICAgICAgICAgICAgICAgICBMMTUyOCwxNTI4Ii8+PHBhdGggZD0iTTExODAsMTUyOCBMMTM1NCwxMDAgTDE1MjgsMTUyOCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTUwLCA4MTQpIj48cmVjdCB4PSItMTUiIHk9Ii0xOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjcwIiByeD0iMiIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEiLz48cmVjdCB4PSItMTAiIHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyIiBmaWxsPSIjRjhGQUZDIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMSIvPjwvZz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjNjQ3NDhiIiBzdHlsZT0iZm9udC1zaXplOiA2MHB4OyBmb250LXdlaWdodDogNTAwOyBmb250LWZhbWlseTogbW9ub3NwYWNlOyI+PGcgY2xhc3M9ImRpbWVuc2lvbnMtYm90dG9tIj48Zz48bGluZSB4MT0iNjQiIHkxPSIxNjg0IiB4Mj0iMTA2NCIgeTI9IjE2ODQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjYwIiB5MT0iMTY4OCIgeDI9IjY4IiB5Mj0iMTY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTA2MCIgeTE9IjE2ODgiIHgyPSIxMDY4IiB5Mj0iMTY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1NjQiIHk9IjE2NzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0eWxlPSJmb250LXNpemU6IDUwcHg7IGZpbGw6IHJnYigyNTUsIDI1NSwgMjU1KTsgZm9udC13ZWlnaHQ6IDYwMDsiPjkzNjwvdGV4dD48L2c+PGc+PGxpbmUgeDE9IjExNDQiIHkxPSIxNjg0IiB4Mj0iMTU2NCIgeTI9IjE2ODQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjExNDAiIHkxPSIxNjg4IiB4Mj0iMTE0OCIgeTI9IjE2ODAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjE1NjAiIHkxPSIxNjg4IiB4Mj0iMTU2OCIgeTI9IjE2ODAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTM1NCIgeT0iMTY3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3R5bGU9ImZvbnQtc2l6ZTogNTBweDsgZmlsbDogcmdiKDI1NSwgMjU1LCAyNTUpOyBmb250LXdlaWdodDogNjAwOyI+MzU2PC90ZXh0PjwvZz48L2c+PGcgY2xhc3M9ImRpbWVuc2lvbnMtcmlnaHQiPjxnPjxsaW5lIHgxPSIxNjg0IiB5MT0iNjQiIHgyPSIxNjg0IiB5Mj0iMTU2NCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48bGluZSB4MT0iMTY4MCIgeTE9IjY4IiB4Mj0iMTY4OCIgeTI9IjYwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIxNjgwIiB5MT0iMTU2OCIgeDI9IjE2ODgiIHkyPSIxNTYwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjE2ODQiIHk9Ijg0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImhhbmdpbmciIHRyYW5zZm9ybT0icm90YXRlKDkwLCAxNjk5LCA4MTQpIiBzdHlsZT0iZm9udC1zaXplOiA1MHB4OyBmaWxsOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGZvbnQtd2VpZ2h0OiA2MDA7Ij4xMzcyPC90ZXh0PjwvZz48L2c+PC9nPjxnIGZpbGw9IiMxZTI5M2IiIHN0eWxlPSJmb250LXNpemU6IDYwcHg7IGZvbnQtd2VpZ2h0OiA3MDA7Ij48dGV4dCBzdHlsZT0iZm9udC1zaXplOiA1MHB4OyBmaWxsOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGZvbnQtd2VpZ2h0OiA2MDA7IiB4PSI4MTQiIHk9IjE3ODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtCo0LjRgNC40L3QsDogMTUwMCDQvNC8PC90ZXh0Pjx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDUwcHg7IGZpbGw6IHJnYigyNTUsIDI1NSwgMjU1KTsgZm9udC13ZWlnaHQ6IDYwMDsiIHg9IjE3ODgiIHk9IjgxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdHJhbnNmb3JtPSJyb3RhdGUoOTAsIDE3ODgsIDgxNCkiPtCS0YvRgdC+0YLQsDogMTUwMCDQvNC8PC90ZXh0PjwvZz48L3N2Zz4=",
+      "tree": {
+        "id": 0.453948653381849,
+        "type": "split",
+        "splitType": "vertical",
+        "ratio": 0.704225352112676,
+        "child1": {
+          "id": 0.6379345229384685,
+          "type": "glass",
+          "dir": "left",
+          "hasSash": true
+        },
+        "child2": {
+          "id": 0.12252670449061032,
+          "type": "glass",
+          "dir": "right",
+          "hasSash": true
+        },
+        "dir": "left"
+      },
+      "count": 1,
+      "id": 1
+    }
+  ],
+  "Hardware": [
+    {
+      "name": "Maco",
+      "setId": [
+        0
+      ],
+      "id": 1
+    }
+  ],
+  "HardwareSet": [
+    {
+      "name": "Ручка ПВХ",
+      "accessoriesId": 4,
+      "count": 1,
+      "specificationId": [],
+      "distance": 0,
+      "indent": 0,
+      "id": 1
+    }
+  ],
+  "SetSpecification": []
+}
