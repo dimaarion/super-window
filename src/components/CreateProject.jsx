@@ -87,6 +87,7 @@ export default function CreateProject() {
                 total: height * shtulp[color.type],
             })
         })
+        console.log(typeof shtulp === "number")
     }, [shtulpId, color.type, dispatch, windows.should, windows.shouldPrice]);
 
 
@@ -214,11 +215,11 @@ export default function CreateProject() {
         </div>
         {fullScreen?<div className={"w-1/2 justify-center hidden lg:flex"}>
             <div
-                className={"w-full relative z-20 mt-6 ml-4 flex justify-center bg-gray-800 shadow-xl shadow-gray-950 text-xl text-gray-50"}>
+                className={"w-full relative z-20 mt-6 ml-4 flex justify-center bg-gray-800 shadow-xl shadow-gray-950 text-sm text-gray-50"}>
                 <div className={"w-full"}>
                     <div className={"p-4 bg-gray-700 w-full"}>Спецификации</div>
-                    <div className={"flex-wrap justify-between"}>
-                        {specification.filter((f)=>f.complete).map((el)=><div key={el.name} className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
+                    <div className={"flex-wrap justify-between w-70 xl:w-full"}>
+                        {specification.filter((f)=>f.complete).map((el)=><div key={el.name} className={"flex gap-4 text-sm text-start p-2 border-b-2 border-gray-500"}>
                             <div className={"w-[80px] mr-4"}>{el.name}:</div>
                             <div>
                                 <div>Длина:</div>

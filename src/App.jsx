@@ -17,6 +17,7 @@ import {setPageList} from "./features/pageList.js";
 
 //await deleteDatabase()
 await createBase()
+
 //await connection.terminate();
 
 function App() {
@@ -35,20 +36,20 @@ function App() {
         })
 
         connection.getDbSchema(NAMEDB).then((res) => {
-        //    console.log(res)
+            //    console.log(res)
         })
     }, []);
 
     const navigation = ["Главная", "Комплектующие", "Фурнитура", "Наборы", "Цвет"]
     const customTheme = createTheme({
-        toast:{
-            "root":{
+        toast: {
+            "root": {
                 "base": "absolute top-5 right-5 text-green-500 text-xl",
                 "closed": "opacity-0 ease-out"
             }
 
         },
-        modal:{
+        modal: {
             "content": {
                 "base": "relative  h-full w-full p-4 rounded-lg md:h-auto",
 
@@ -72,8 +73,8 @@ function App() {
             }
 
         },
-        button:{
-          "base":"cursor-pointer",
+        button: {
+            "base": "cursor-pointer",
             "color": {
                 "myColor": "border-gray-600 bg-gray-900 text-gray-50 placeholder-gray-500 focus:border-gray-500 focus:ring-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-gray-500 dark:focus:ring-gray-500",
                 "gray": "border-gray-300 bg-gray-50 text-gray-900 placeholder-gray-500 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500",
@@ -154,26 +155,30 @@ function App() {
         <>
             <ThemeProvider theme={customTheme}>
                 <div className={"bg-gray-900 pl-4"}>
-                    <svg width="50" height="50" viewBox="-100 -100 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg width="50" height="50" viewBox="-100 -100 600 600" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
                         <g transform="translate(5 5)">
                             {/* Первый квадрат (вращается с 0° до 90°) */}
                             <g transform={`translate(0 215) rotate(${0} 208 -8)`}>
-                                <rect width="200" height="200" fill="#7DD3FC" />
-                                <rect  opacity={0.9} width="200" height="200" fill="none" strokeWidth={10} stroke="#fff" />
+                                <rect width="200" height="200" fill="#7DD3FC"/>
+                                <rect opacity={0.9} width="200" height="200" fill="none" strokeWidth={10}
+                                      stroke="#fff"/>
                             </g>
 
 
                             {/*Второй квадрат (вращается, пока общий шаг идет от 90° до 180°)*/}
-                            <g  transform={`translate(215 0) rotate(${0} -8 208)`}>
-                                <rect width="200" height="200" fill="#7DD3FC" />
-                                <rect  opacity={0.9} width="200" height="200" fill="none" strokeWidth={10} stroke="#fff" />
+                            <g transform={`translate(215 0) rotate(${0} -8 208)`}>
+                                <rect width="200" height="200" fill="#7DD3FC"/>
+                                <rect opacity={0.9} width="200" height="200" fill="none" strokeWidth={10}
+                                      stroke="#fff"/>
                             </g>
 
 
                             {/* Третий квадрат (вращается, пока общий шаг идет от 180° до 270°)*/}
                             <g transform={`translate(215 215) rotate(${0} -8 -8)`}>
-                                <rect width="200" height="200" fill="#7DD3FC" />
-                                <rect  opacity={0.9} width="200" height="200" fill="none" strokeWidth={10} stroke="#fff" />
+                                <rect width="200" height="200" fill="#7DD3FC"/>
+                                <rect opacity={0.9} width="200" height="200" fill="none" strokeWidth={10}
+                                      stroke="#fff"/>
                             </g>
 
                         </g>
@@ -183,35 +188,37 @@ function App() {
 
                     <nav className={"flex justify-between w-full gap-2"}>
                         <div className={"w-full flex sm:hidden lg:block"}>
-                            <div className={"sm:hidden flex"}>
-                                <div onClick={()=>{
+                            <div className={"sm:hidden z-50 flex"}>
+                                <div onClick={() => {
                                     setMenu(!menu)
                                 }} className={"w-[60px] cursor-pointer"}>
-                                   <div>
-                                       <svg transform={`rotate(${menu?0:90} 0 0)`}  xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor"
+                                    <div>
+                                        <svg transform={`rotate(${menu ? 0 : 90} 0 0)`}
+                                             xmlns="http://www.w3.org/2000/svg" width="60" height="60"
+                                             fill="currentColor"
                                              className="bi bi-list" viewBox="0 0 16 16">
-                                           <path fillRule="evenodd"
-                                                 d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
-                                       </svg>
-                                   </div>
+                                            <path fillRule="evenodd"
+                                                  d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+                                        </svg>
+                                    </div>
                                 </div>
                                 <div>
                                     <TopPanel/>
                                 </div>
                             </div>
                         </div>
-                        <div className={menu?"sm:flex gap-2 hidden sm:visible justify-between w-full":"absolute z-50 bg-gray-800 p-4 top-20 sm:hidden"}>
+                        <div
+                            className={menu ? "sm:flex gap-2 hidden sm:visible justify-between w-full" : "absolute z-50  bg-gray-800 mt-10 p-4 top-20 sm:hidden"}>
                             {navigation.map((el) => <div key={el} onClick={() => {
                                 dispatch(setPage(el))
                                 dispatch(setPageList(""))
-                            }} className={`flex self-center hover:underline cursor-pointer mb-2 hover:text-blue-400 ${page === el ? 'underline text-blue-400' : ''}`} >
+                            }} className={`flex self-center hover:underline cursor-pointer mb-2 hover:text-blue-400 ${page === el ? 'underline text-blue-400' : ''}`}>
                                 {el}
                             </div>)}
                         </div>
-                        <div className={"w-full hidden lg:block"}>
-
-                        </div>
-
+                        {!menu ? <div
+                            className={"w-full left-0 right-0 top-0 bottom-0 m-auto bg-gray-950 opacity-50 fixed z-10 lg:hidden "}/> : ""}
+                        <div className={"w-full flex sm:hidden lg:block"}/>
                     </nav>
                 </header>
                 <article className={"bg-gray-800 flex justify-center"}>
