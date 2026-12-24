@@ -37,11 +37,11 @@ export default function SavedProjects(){
                 <LeftPanel/>
             </div>
             <div className={"w-full"}>
-                {project.map((el, index) => <div key={el.id + "project"} className={"sm:flex text-gray-50 text-xl p-3"}>
-                    <div className={"w-full sm:w-[200px] px-4 border-b-2 pb-2 mb-2 sm:border-r-2 sm:border-b-0 border-gray-400 "}>
+                {project.map((el, index) => <div key={el.id + "project"} className={"sm:flex text-gray-50  p-3"}>
+                    <div className={"w-[200px] px-4 border-b-2 pb-2 mb-2 sm:border-r-2 sm:border-b-0 border-gray-400 "}>
                         <img className={"w-full"} src={el.image} alt={el.name} />
                     </div>
-                        <div className={"sm:border-r-2 border-gray-400 px-4"}>
+                        <div className={"w-[200px] sm:border-r-2 border-gray-400 px-4"}>
                             <div>{el.name}</div>
                             <div>{el.article}</div>
                             <div>{el.system}</div>
@@ -49,10 +49,10 @@ export default function SavedProjects(){
                             <div><span>{el.width} x {el.height} мм.</span></div>
                             <div>Цена: {el.price}</div>
                         </div>
-                    <div className={"flex border-b-2 pb-2 mb-2 sm:border-r-2 sm:border-b-0 border-gray-400 px-4"}>
-                        <div className={"self-center flex text-2xl"}>{el.count} шт.</div>
+                    <div className={"flex w-[80px] sm:justify-center sm:text-center border-b-2 pb-2 mb-2 sm:border-r-2 sm:border-b-0 border-gray-400 px-4"}>
+                        <div className={"self-center flex"}>{el.count} шт.</div>
                     </div>
-                    <div className={"flex border-b-2 pb-2 mb-2 sm:border-r-2 sm:border-b-0 border-gray-400  px-4"}>
+                    <div className={"flex w-[200px] border-b-2 pb-2 mb-2 sm:border-r-2 sm:border-b-0 border-gray-400  px-4"}>
                         <div>
                             <div onClick={()=>{
                                 dispatch(setTree(el.tree))

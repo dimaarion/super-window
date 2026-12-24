@@ -24,7 +24,7 @@ export default function Home() {
         return <CreateProject  />
     } else {
        return <div className={"flex justify-between"}>
-           <LeftPanel />
+           <SavedProjects />
        </div>
     }
 

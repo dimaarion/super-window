@@ -7,13 +7,14 @@ import {useEffect, useMemo, useState} from "react";
 import {whereId} from "../action/index.js";
 import TopPanel from "./TopPanel.jsx";
 import {
-    setWindowFramePrice,
+    setWindowFramePrice, setWindowGallsPrice,
     setWindowImpostPrice,
     setWindowSashPrice, setWindowShouldPrice,
     setWindowTotal,
     setWindowUnit
 } from "../features/windows.js";
 import Loading from "./Loading.jsx";
+
 
 
 export default function CreateProject() {
@@ -28,6 +29,7 @@ export default function CreateProject() {
     const sashId = useSelector((state) => state.sashId.value);
     const tree = useSelector(state => state.tree.value);
     const shtulpId = useSelector((state) => state.shtulpId.value);
+    const completion = useSelector((state) => state.completion.value);
     const [step, setStep] = useState(0);
     const [color, setColor] = useState({
         name: "Белый",
@@ -35,6 +37,9 @@ export default function CreateProject() {
         color: "#ffffff",
         id: 1
     });
+    const [glass,setGlass] = useState({})
+    const [should,setShould] = useState({});
+
     const [fullScreen, setFullScreen] = useState(true);
 
 
@@ -71,11 +76,33 @@ export default function CreateProject() {
 
     useEffect(() => {
         whereId("Accessories", shtulpId).then((el) => {
-            if (el[0]) {
-                dispatch(setWindowShouldPrice(el[0][color.type]))
-            }
+            const shtulp = el.find((r) => r)
+            const width = windows.should.reduce((acc, item) => acc + item.width, 0) / 1000;
+            const height = windows.should.reduce((acc, item) => acc + item.height, 0) / 1000;
+            setShould({...{},
+                shtulp:shtulp,
+                width:width,
+                lengthShtulp:height,
+                price:shtulp[color.type],
+                total: height * shtulp[color.type],
+            })
         })
-    }, [shtulpId, color.type, dispatch]);
+    }, [shtulpId, color.type, dispatch, windows.should, windows.shouldPrice]);
+
+
+    useEffect(() => {
+        whereId("Accessories", completion.id).then((el) => {
+            const accessories = el.find((r) => r)
+                setGlass({...{},
+                    accessories:accessories,
+                    width: windows.glass.reduce((acc, item) => acc + item.width, 0) / 1000,
+                    height: windows.glass.reduce((acc, item) => acc + item.height, 0) / 1000,
+                    price: accessories.noColor,
+                    total: (windows.glass.reduce((acc, item) => acc + item.width, 0) / 1000 * windows.glass.reduce((acc, item) => acc + item.height, 0) / 1000) * accessories.noColor
+                })
+        })
+    }, [color.type, completion.id, dispatch, windows.gallsPrice, windows.glass]);
+
 
 
     const frame = useMemo(() => {
@@ -110,16 +137,7 @@ export default function CreateProject() {
         return {width: (sashWidth + sashHeight).toFixed(2), price: price.toFixed(2)};
     }, [windows.sash, windows.sashPrice])
 
-    const should = useMemo(()=>{
-        const width = windows.should.reduce((acc, item) => acc + item.width, 0) / 1000;
-        const height = windows.should.reduce((acc, item) => acc + item.height, 0) / 1000;
-        const price = height * windows.shouldPrice;
-        return {width: width, height: height,price: price.toFixed(2)};
-    },[windows.should, windows.shouldPrice])
-
-    useEffect(() => {
-        console.log(windows.glass)
-    }, [windows.glass]);
+   
 
     useEffect(() => {
         dispatch(setWindowTotal((parseFloat(frame.price) + parseFloat(impost.price) + parseFloat(sash.price)).toFixed(2)))
@@ -131,6 +149,40 @@ export default function CreateProject() {
         }, 1500)
         return () => clearInterval(interval)
     }, [])
+
+    const specification = [{
+        name:"Рама",
+        complete:true,
+        width:frame.width,
+        price:windows.framePrice,
+        total:frame.price
+    },{
+        name:"Створка",
+        complete:windows.sash.length > 0,
+        width:sash.width,
+        price:windows.sashPrice,
+        total:sash.price
+    },{
+        name:"Импост",
+        complete:windows.impostProfile.length > 0,
+        width:impost.width,
+        price:windows.impostPrice,
+        total:impost.price
+    },{
+        name:"Штульп",
+        complete:windows.should.length > 0,
+        width:parseFloat(should.lengthShtulp).toFixed(1),
+        price:parseFloat(should.price).toFixed(1),
+        total:parseFloat(should.total).toFixed(1),
+    },{
+        name:"Заполнение",
+        complete:true,
+        width:(glass.width * glass.height).toFixed(1),
+        price:parseFloat(glass.price).toFixed(1),
+        total:parseFloat(glass.total).toFixed(1)
+    }]
+
+
     return <>
         {fullScreen?<div className={"w-1/2 justify-center hidden lg:flex"}>
             <WindowBuilder/>
@@ -166,59 +218,20 @@ export default function CreateProject() {
                 <div className={"w-full"}>
                     <div className={"p-4 bg-gray-700 w-full"}>Спецификации</div>
                     <div className={"flex-wrap justify-between"}>
-                        <div className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
-                            <div className={"w-[80px]"}>Рама:</div>
+                        {specification.filter((f)=>f.complete).map((el)=><div key={el.name} className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
+                            <div className={"w-[80px] mr-4"}>{el.name}:</div>
                             <div>
                                 <div>Длина:</div>
                                 <div>Цена:</div>
                                 <div>Стоимость:</div>
                             </div>
                             <div>
-                                <div> {frame.width} м.</div>
-                                <div> {windows.framePrice}</div>
-                                <div> {frame.price}</div>
+                                <div> {el.width} м.</div>
+                                <div> {el.price}</div>
+                                <div> {el.total}</div>
                             </div>
 
-                        </div>
-                        {windows.sash.length > 0?<div className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
-                            <div className={"w-[80px]"}>Створка:</div>
-                            <div>
-                                <div>Длина:</div>
-                                <div>Цена:</div>
-                                <div>Стоимость:</div>
-                            </div>
-                            <div>
-                                <div> {sash.width} м.</div>
-                                <div> {windows.sashPrice}</div>
-                                <div>{sash.price}</div>
-                            </div>
-                        </div>:""}
-                        {windows.impostProfile.length > 0?<div className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
-                            <div className={"w-[80px]"}>Импост:</div>
-                            <div>
-                                <div>Длина:</div>
-                                <div>Цена:</div>
-                                <div>Стоимость:</div>
-                            </div>
-                            <div>
-                                <div> {impost.width} м.</div>
-                                <div> {windows.impostPrice}</div>
-                                <div>{impost.price}</div>
-                            </div>
-                        </div>:""}
-                        {windows.should.length > 0?<div className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
-                            <div className={"w-[80px]"}>Штульп:</div>
-                            <div>
-                                <div>Длина:</div>
-                                <div>Цена:</div>
-                                <div>Стоимость:</div>
-                            </div>
-                            <div>
-                                <div> {should.height} м.</div>
-                                <div> {windows.shouldPrice}</div>
-                                <div>{should.price}</div>
-                            </div>
-                        </div>:""}
+                        </div>)}
                         <div className={"flex gap-4 text-lg text-start p-2 border-b-2 border-gray-500"}>
                             <div className={"w-[80px]"}>Итого:</div>
                             <div>

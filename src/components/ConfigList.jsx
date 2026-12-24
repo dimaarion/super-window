@@ -2,10 +2,15 @@ import {useDispatch, useSelector} from "react-redux";
 import {setConfigListOpen} from "../features/configListOpen.js";
 import {setTree} from "../features/tree.js";
 import {useState} from "react";
-import {setSashDirection} from "../features/sashDirection.js";
+
 import ConfigSash from "./ConfigSash.jsx";
 import {Button, Modal, ModalBody, ModalFooter, ModalHeader} from "flowbite-react";
-import {setWindowImpostProfile, setWindowImpostProfileRemove, setWindowSashRemove} from "../features/windows.js";
+import {
+    setWindowGlass,
+    setWindowGlassRemove,
+    setWindowImpostProfile,
+    setWindowSashRemove
+} from "../features/windows.js";
 import {setStulpOpenConfig} from "../features/shtulpWindows.js";
 
 
@@ -18,9 +23,10 @@ export default function ConfigList() {
     const sashDirection = useSelector(state => state.sashDirection.value);
     const configOpen = useSelector(state => state.configListOpen.value);
     const shtulpConfig = useSelector(state => state.shtulpWindows.value);
+    const windows = useSelector(state => state.windows.value);
 
     const [openSashConfig, setOpenSashConfig] = useState(false);
-    const [openSashConfigUpdate, setOpenSashConfigUpdate] = useState(false);
+    const [openSashConfigUpdate] = useState(false);
     const [openImpostConfig, setOpenImpostConfig] = useState(false);
     const [openShtulpConfig, setOpenShtulpConfig] = useState(false);
     const [activeSide, setActiveSide] = useState("left");
@@ -107,6 +113,7 @@ export default function ConfigList() {
     function createSash() {
         const update = (n) => {
             dispatch(setWindowSashRemove(n.id))
+            dispatch(setWindowGlassRemove(n.id))
             if (n.id === glassId) return {...n, hasSash: !n.hasSash, dir: sashDirection};
             return n.type === 'split' ? {
                 ...n,
@@ -141,11 +148,9 @@ export default function ConfigList() {
         {!openSashConfig || !openSashConfigUpdate ?
             <div>
                 <Modal show={configOpen}>
-                    <ModalHeader>
-
-                    </ModalHeader>
+                    <ModalHeader></ModalHeader>
                     <ModalBody>
-                        <div className={"flex justify-center pt-3"}>
+                        <div className={"grid grid-cols-1 sm:grid-cols-2 gap-2 justify-center pt-3"}>
                             {checkSashStatus(tree, glassId) ? "" :   <div className={"flex-wrap sm:flex gap-4"}>
                                 <div onClick={() => {
                                     setOpenImpostConfig(true)
@@ -197,10 +202,7 @@ export default function ConfigList() {
                                 <div onClick={() => {
                                     setOpenShtulpConfig(true)
                                 }}
-                                     className={"flex gap-2 justify-start p-2 hover:bg-blue-700 cursor-pointer rounded-md"}>
-                                    <div>
-
-
+                                     className={"flex gap-2 justify-start p-2 hover:bg-blue-700 cursor-pointer rounded-md"}><div>
                                         <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
                                              xmlns="http://www.w3.org/2000/svg">
                                             <g>
@@ -253,6 +255,25 @@ export default function ConfigList() {
                                     </div>
                                 </div>
                             </div>:""}
+                            {checkSashStatus(tree, glassId)?"":<div className={"flex-wrap sm:flex gap-4"}>
+                                <div onClick={()=>{
+                                    dispatch(setWindowGlass(windows.blind))
+                                }} className={"flex gap-2 justify-start p-2 hover:bg-blue-700 cursor-pointer rounded-md"}>
+                                    <div>
+                                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <g>
+                                                <rect width="30" height="30" fill="#7DD3FC" fillRule="evenodd"
+                                                      transform="translate(0 0)"/>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        {windows.glass.filter((el)=>el.id === windows.blind.id).length > 0?<div>Свойства</div>:<div>Глухой проем</div>}
+                                    </div>
+                                </div>
+
+                            </div>}
                         </div>
                     </ModalBody>
                     <ModalFooter>
@@ -280,6 +301,7 @@ export default function ConfigList() {
                                 <div onClick={() => {
                                     createImpost("vertical")
                                     dispatch(setConfigListOpen(false))
+                                    dispatch(setWindowGlassRemove(glassId))
                                 }} className={"flex gap-2 justify-start p-2 hover:bg-blue-700 cursor-pointer rounded-md"}>
                                     <div>
                                         <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
@@ -298,6 +320,7 @@ export default function ConfigList() {
                                 <div onClick={() => {
                                     createImpost("horizontal")
                                     dispatch(setConfigListOpen(false))
+                                    dispatch(setWindowGlassRemove(glassId))
                                 }} className={"flex gap-2 justify-start p-2 hover:bg-blue-700 cursor-pointer rounded-md"}>
                                     <div>
                                         <svg width="30.5" height="30" viewBox="0 0 30.5 30" fill="none"
@@ -316,7 +339,6 @@ export default function ConfigList() {
                                 </div>
                             </div>
                         </div>
-
                     </ModalBody>
                     <ModalFooter>
                         <div className={"flex justify-end w-full"}>
@@ -324,7 +346,6 @@ export default function ConfigList() {
                                 <Button onClick={() => {
                                    setOpenImpostConfig(false)
                                     dispatch(setStulpOpenConfig(false))
-                                    //dispatch(setConfigListOpen(false))
                                 }}>
                                     Закрыть
                                 </Button>
@@ -456,6 +477,7 @@ export default function ConfigList() {
                                 <Button onClick={() => {
                                     removeSash()
                                     dispatch(setWindowSashRemove(glassId))
+                                    dispatch(setWindowGlassRemove(glassId))
                                 }}>
                                     Удалить
                                 </Button>

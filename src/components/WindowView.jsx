@@ -11,7 +11,7 @@ import DragGuide from "./DragGuide.jsx";
 import ImpostView from "./ImpostView.jsx";
 import StulpSash from "./StulpSash.jsx";
 import {setStulpOpenConfig} from "../features/shtulpWindows.js";
-import windows from "../features/windows.js";
+import windows, {setWindowBlind} from "../features/windows.js";
 
 /**
  * WindowView - Компонент динамического чертежа окна.
@@ -29,6 +29,7 @@ export default function WindowView({
     const impostOpen = useSelector(state => state.impostConfigOpen.value);
     const selectSashWidth = useSelector(state => state.sashWidth.value);
     const hp = useSelector((state) => state.profileHeight.value);
+    const windows = useSelector(state => state.windows.value);
     const dispatch = useDispatch()
     const minSize = 0;    // Минимально допустимый размер стеклопакета
     const BASE_WIDTH = 1500;
@@ -132,11 +133,12 @@ export default function WindowView({
                     {/* Базовое стекло / проем */}
                     <rect
                         x={worldX} y={worldY} width={Math.max(0, node.w)} height={Math.max(0, node.h)}
-                        fill="#7DD3FC" fillOpacity="1" stroke="#94A3B8" strokeWidth="1"
+                        fill={windows.glass.filter((el)=>el.id === node.id).length > 0?"#7DD3FC":"#fff"} fillOpacity="1" stroke="#94A3B8" strokeWidth="1"
                         className="cursor-pointer  hover:opacity-90"
                         onClick={() => {
                             splitSegment(node.id)
                             dispatch(setGlassId(node.id))
+                            dispatch(setWindowBlind({id:node.id,width:Math.max(0, node.w),height:Math.max(0, node.h)}))
                         }}
                     />
 
@@ -249,10 +251,10 @@ export default function WindowView({
 
 
     return (
-        <div className="w-full flex flex-col items-center p-4">
+        <div className="w-full flex flex-col items-center p-10">
             <svg
                 id={"window-project"}
-                className={`w-full overflow-visible mt-20`}
+                className={`w-full max-h-[800px] overflow-visible mt-20`}
                 viewBox={`0 0 ${fullW + 200} ${fullH + 200}`}
                 fill="none" xmlns="http://www.w3.org/2000/svg"
             >

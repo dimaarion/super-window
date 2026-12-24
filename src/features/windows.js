@@ -25,7 +25,9 @@ export const windows = createSlice({
             should:[],
             totalPrice:0,
             shouldPrice:0,
-            glass:[]
+            glass:[],
+            blind:{id:0,width:0,height:0},
+            gallsPrice:0
 
 
         },
@@ -97,6 +99,13 @@ export const windows = createSlice({
                 })
             }
         },
+        setWindowGlassRemove:(state,action)=>{
+            if(action.payload === "remove"){
+                state.value.glass = [];
+            }else {
+                state.value.glass = state.value.glass.filter((el)=> el.id !== action.payload)
+            }
+        },
         setWindowSashRemove:(state,action)=>{
             if(action.payload === "remove"){
                 state.value.sash = [];
@@ -140,7 +149,13 @@ export const windows = createSlice({
         },
         setWindowShouldPrice:(state,action)=>{
             state.value.shouldPrice = action.payload
-        }
+        },
+        setWindowBlind:(state,action)=>{
+            state.value.blind = action.payload
+        },
+        setWindowGallsPrice:(state,action)=>{
+            state.value.gallsPrice = action.payload
+        },
     }
 
 })
@@ -169,7 +184,10 @@ export const {
     setWindowShouldPrice,
     setWindowShouldRemove,
     setWindowTotal,
-    setWindowGlass
+    setWindowGlass,
+    setWindowGlassRemove,
+    setWindowBlind,
+    setWindowGallsPrice
 
 } = windows.actions
 
