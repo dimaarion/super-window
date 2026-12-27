@@ -12,7 +12,7 @@ import {setProfileHeight} from "../features/profileHeight.js";
 import {setSashId} from "../features/sashId.js";
 import {setShtulpId} from "../features/shtulpId.js";
 import {setCompletionId} from "../features/completion.js";
-import {setHardwareId} from "../features/hardware.js";
+import {setHard, setHardwareId} from "../features/hardware.js";
 import {setWindowImpostId} from "../features/windows.js";
 
 export default function WindowBuilder() {
@@ -199,7 +199,8 @@ export default function WindowBuilder() {
                         <Select value={hardware.id} color="myColor" className={"w-full"} onChange={(e) => {
                             whereId("Hardware", e.target.value).then((res) => {
                                 const el = res[0]
-                                dispatch(setHardwareId(el.id))
+                                    dispatch(setHardwareId(el.id))
+                                    dispatch(setHard(el))
                             })
                         }} id="furniture" required>
                             {hardwareList.map((el) => <option key={el.id + 'furniture'} value={el.id}>{el.name}</option>)}

@@ -7,13 +7,15 @@ import {useEffect, useMemo, useState} from "react";
 import {whereId} from "../action/index.js";
 import TopPanel from "./TopPanel.jsx";
 import {
-    setWindowFramePrice, setWindowGallsPrice,
+    setWindowFramePrice,
     setWindowImpostPrice,
-    setWindowSashPrice, setWindowShouldPrice,
+    setWindowSashPrice,
     setWindowTotal,
     setWindowUnit
 } from "../features/windows.js";
 import Loading from "./Loading.jsx";
+import {connection} from "../Db.js";
+
 
 
 
@@ -29,6 +31,7 @@ export default function CreateProject() {
     const sashId = useSelector((state) => state.sashId.value);
     const tree = useSelector(state => state.tree.value);
     const shtulpId = useSelector((state) => state.shtulpId.value);
+    const hardware = useSelector((state) => state.hardware.value);
     const completion = useSelector((state) => state.completion.value);
     const [step, setStep] = useState(0);
     const [color, setColor] = useState({
@@ -39,6 +42,7 @@ export default function CreateProject() {
     });
     const [glass,setGlass] = useState({})
     const [should,setShould] = useState({});
+    const [hard,setHard] = useState({});
 
     const [fullScreen, setFullScreen] = useState(true);
 
@@ -87,7 +91,6 @@ export default function CreateProject() {
                 total: height * shtulp[color.type],
             })
         })
-        console.log(typeof shtulp === "number")
     }, [shtulpId, color.type, dispatch, windows.should, windows.shouldPrice]);
 
 
@@ -103,6 +106,65 @@ export default function CreateProject() {
                 })
         })
     }, [color.type, completion.id, dispatch, windows.gallsPrice, windows.glass]);
+
+
+    useEffect(() => {
+        whereId("Hardware", hardware.id).then((el) => {
+            const hardware = el.find((r) => r)
+            if(hardware.id){
+                connection.select({
+                    from: "HardwareSet",
+                    where:{
+                        id: {
+                            in:hardware.setId
+                        }
+                    }
+                }).then(function(results) {
+                      let a = []
+                    results.forEach((hard)=>{
+                        a = [...a,hard.accessoriesId]
+                    })
+
+                    connection.select({
+                        from:"Accessories",
+                        where:{
+                            id:{
+                                in:a
+                            }
+                        }
+                    }).then((ass)=>{
+                      const element =  results.map((hd)=>{
+                           return  ass.filter((ad)=>{
+                                if(hd.accessoriesId === ad.id){
+                                    ad.noColor = ad.noColor * hd.count
+                                    ad.white = ad.white * hd.count
+                                   return  ad
+                                }
+
+                            })[0]
+                        })
+
+                      let re =  element.reduce((acc, item) => {
+
+                        return acc + (item.noColor + item.white)
+                      }, 0)
+                        setHard({...{},
+                            accessories:hardware,
+                            price:re
+                        })
+
+
+                    })
+                }).catch(function(error) {
+                    console.log(error);
+                });
+
+            }
+        })
+
+    }, [hardware]);
+
+
 
 
 
@@ -144,12 +206,15 @@ export default function CreateProject() {
         dispatch(setWindowTotal((parseFloat(frame.price) + parseFloat(impost.price) + parseFloat(sash.price)).toFixed(2)))
     }, [frame.price,impost.price,sash.price,dispatch])
 
+
     useEffect(() => {
         const interval = setTimeout(() => {
             setStep(10);
         }, 1500)
         return () => clearInterval(interval)
     }, [])
+
+
 
     const specification = [{
         name:"Рама",
@@ -177,10 +242,16 @@ export default function CreateProject() {
         total:parseFloat(should.total).toFixed(1),
     },{
         name:"Заполнение",
-        complete:true,
+        complete:glass.accessories?.id,
         width:(glass.width * glass.height).toFixed(1),
         price:parseFloat(glass.price).toFixed(1),
         total:parseFloat(glass.total).toFixed(1)
+    },{
+        name:"Фурнитура",
+        complete:true,
+        width:false,
+        price:false,
+        total:hard.price
     }]
 
 
@@ -222,14 +293,14 @@ export default function CreateProject() {
                         {specification.filter((f)=>f.complete).map((el)=><div key={el.name} className={"flex gap-4 text-sm text-start p-2 border-b-2 border-gray-500"}>
                             <div className={"w-[80px] mr-4"}>{el.name}:</div>
                             <div>
-                                <div>Длина:</div>
-                                <div>Цена:</div>
+                                {el.width?<div>Длина:</div>:""}
+                                {el.price?<div>Цена:</div>:""}
                                 <div>Стоимость:</div>
                             </div>
                             <div>
-                                <div> {el.width} м.</div>
-                                <div> {el.price}</div>
-                                <div> {el.total}</div>
+                                {el.width?<div> {el.width} м.</div>:""}
+                                {el.price?<div> {el.price}</div>:""}
+                                {el.total?<div> {el.total}</div>:""}
                             </div>
 
                         </div>)}

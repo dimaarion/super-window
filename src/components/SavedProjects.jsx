@@ -20,6 +20,7 @@ import {setFrameId} from "../features/frameId.js";
 import {setSashId} from "../features/sashId.js";
 import {setShtulpId} from "../features/shtulpId.js";
 import {setCompletionId} from "../features/completion.js";
+import {setHardwareId} from "../features/hardware.js";
 
 export default function SavedProjects(){
     const dispatch = useDispatch();
@@ -29,6 +30,7 @@ export default function SavedProjects(){
         select("Window").then((result) => {
             setProject(result);
         })
+
     }, []);
 
     return <>
@@ -70,7 +72,7 @@ export default function SavedProjects(){
                                 dispatch(setShtulpId(el.shtulpId));
                                 dispatch(setCompletionId(el.fillingId));
                                 dispatch(setWindowImpostId(el.impostId));
-
+                                dispatch(setHardwareId(el.hardwareId));
                             }} className={"flex gap-4 py-2 h-[35px] cursor-pointer"}>
                                 <div><EditSvg width={20}/></div>
                                 <div className={"flex self-center"}>Редактировать</div>

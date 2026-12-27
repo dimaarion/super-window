@@ -2,7 +2,7 @@ import {Button, Label, Modal, ModalBody, ModalFooter, ModalHeader, TextInput} fr
 import {exportSvgToBase64, insertTable, updateTb} from "../action/index.js";
 import {setPageList} from "../features/pageList.js";
 import {useDispatch, useSelector} from "react-redux";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {setTree} from "../features/tree.js";
 import {
     setWindowArticle,
@@ -18,6 +18,7 @@ import {setSashId} from "../features/sashId.js";
 import {setShtulpId} from "../features/shtulpId.js";
 import {setCompletionId} from "../features/completion.js";
 import {setPage} from "../features/page.js";
+import {setHardwareId} from "../features/hardware.js";
 
 
 export default function TopPanel(){
@@ -62,8 +63,6 @@ export default function TopPanel(){
         count: windows.count,
     }
 
-
-
     const [value, setValue] = useState(defaultValue);
     const handleChange = (e) => {
         const {name, value, type} = e.target;
@@ -71,6 +70,7 @@ export default function TopPanel(){
             ...prevState, [name]: type === 'number' ? parseFloat(value) || 0 : value
         }));
     };
+
 
     return <>
         <div className={"flex justify-center"}>
@@ -98,6 +98,7 @@ export default function TopPanel(){
                     dispatch(setShtulpId(1));
                     dispatch(setWindowImpostId(1));
                     dispatch(setCompletionId(1));
+                    dispatch(setHardwareId(1));
                     dispatch(setPage("Главная"));
                     dispatch(setWindowSashRemove("remove"))
                     dispatch(setWindowImpostProfileRemove("remove"))

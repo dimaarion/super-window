@@ -35,7 +35,6 @@ export default function HardwareForm() {
 
     useEffect(() => {
         if(!arrId.id)return
-        console.log(arrId);
         connection.update({
             in: "Hardware",
             set: {
@@ -65,6 +64,7 @@ export default function HardwareForm() {
             setHardwareSet(res)
         })
     }, [hardwareSet]);
+
 
 
     return <>
@@ -111,7 +111,7 @@ export default function HardwareForm() {
                             </div>
                             <div onClick={() => {
                                 let h = hardware?.setId
-                                setHardware({name: hardware.name, setId: [...h, 0]})
+                                setHardware({name: hardware.name, setId: [...h, 1]})
                             }}
                                  data-tooltip="Добавить набор"
                                  className="group relative flex text-3xl self-center items-center justify-center mt-[-2px] w-10 text-gray-400 cursor-pointer"
