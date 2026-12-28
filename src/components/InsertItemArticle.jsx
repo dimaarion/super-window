@@ -3,7 +3,7 @@ import {useEffect, useState} from "react";
 import {Select} from "flowbite-react";
 import {connection} from "../Db.js";
 
-export default function InsertItemArticle({id,accessoriesId,accessories}){
+export default function InsertItemArticle({id,idItem,accessoriesId,accessories}){
     const [value, setValue] = useState(accessoriesId);
 
     useEffect(() => {
@@ -13,11 +13,12 @@ export default function InsertItemArticle({id,accessoriesId,accessories}){
                 accessoriesId: parseInt(value.toString())
             },
             where: {
-                setId: id
+                setId: id,
+                id:idItem
             }
         })
 
-    },[id, value])
+    },[id, idItem, value])
 
 
 

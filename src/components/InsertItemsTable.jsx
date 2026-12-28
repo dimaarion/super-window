@@ -71,8 +71,8 @@ export default function InsertItemsTable({accessories,id}){
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {list.filter((f)=>f.setId === id).map((item, index) => <TableRow key={index + item.id + "InsertItems"}>
-                        <TableCell ><InsertItemArticle id={id} accessories={accessories} accessoriesId={item.accessoriesId} tb={"InsertItems"} /></TableCell >
+                    {list.filter((f)=>f.setId === id && id !== 0).map((item, index) => <TableRow key={index + item.id + "InsertItems"}>
+                        <TableCell ><InsertItemArticle idItem={item.id} id={id} accessories={accessories} accessoriesId={item.accessoriesId} tb={"InsertItems"} /></TableCell >
                         <TableCell ><InsertItemColor id={item.id}/></TableCell >
                         <TableCell >Количество</TableCell >
                         <TableCell >Отступ, мм</TableCell >
