@@ -83,6 +83,39 @@ export async function createBase() {
         }
     };
 
+    const tblInserts = {
+        name: "Inserts",
+        columns: {
+            id: { primaryKey: true, autoIncrement: true },
+            type: { dataType: "string", notNull: true },  // profile | filling | glassUnit | mosquito | layout | set
+            accessoriesId: { dataType: "number", default: 0 }, // для чего вставка, 0 для набора
+            name: { dataType: "string", notNull: true },
+            priority: { dataType: "number", default: 1 },   // 1 = основная
+            maxLength: { dataType: "number", default: 0 },  // 0 = без ограничения
+            maxArea: { dataType: "number", default: 0 },
+            maxWeight: { dataType: "number", default: 0 },
+            markup: { dataType: "number", default: 0 },     // наценка, %
+            isDeleted: { dataType: "number", default: 0 },  // 0 или 1
+        }
+    };
+
+    const tblInsertItems = {
+        name: "InsertItems",
+        columns: {
+            id: { primaryKey: true, autoIncrement: true },
+            insertId: { dataType: "number", notNull: true },
+            accessoriesId: { dataType: "number", default: 0 }, // комплектующее
+            setId: { dataType: "number", default: 0 },         // или набор (Inserts.id)
+            colorId: { dataType: "number", default: 0 },       // 0 = без цвета, -1 = как у изделия
+            count: { dataType: "number", default: 1 },
+            sizeOffset: { dataType: "number", default: 0 },    // укорочение, мм
+            coefficient: { dataType: "number", default: 0 },
+            calcMode: { dataType: "string", default: "element" }, // element | length | perimeter | area | step
+            angleFrom: { dataType: "number", default: 0 },
+            angleTo: { dataType: "number", default: 360 },
+        }
+    };
+
     const tblSetSpecification = {
         name: "SetSpecification",
         columns: {
@@ -112,7 +145,9 @@ export async function createBase() {
             tblHardware,
             tblHardwareSet,
             tblSetSpecification,
-            tbSettings
+            tbSettings,
+            tblInserts,
+            tblInsertItems
         ]
     }
 

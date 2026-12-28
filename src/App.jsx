@@ -13,6 +13,7 @@ import ColorForm from "./components/ColorForm.jsx";
 import {NAMEDB} from "./action/index.js";
 import TopPanel from "./components/TopPanel.jsx";
 import {setPageList} from "./features/pageList.js";
+import InsertsPage from "./components/InsertsPage.jsx";
 
 
 //await deleteDatabase()
@@ -40,7 +41,7 @@ function App() {
         })
     }, []);
 
-    const navigation = ["Главная", "Комплектующие", "Фурнитура", "Наборы", "Цвет"]
+    const navigation = ["Главная", "Комплектующие","Вставки","Соединения", "Фурнитура", "Наборы", "Цвет"]
     const customTheme = createTheme({
         toast: {
             "root": {
@@ -229,6 +230,7 @@ function App() {
                         {page === "Фурнитура" ? <HardwareForm/> : ""}
                         {page === "Наборы" ? <SetForm/> : ""}
                         {page === "Цвет" ? <ColorForm/> : ""}
+                        {page === "Вставки" ? <InsertsPage/> : ""}
                     </div>
 
                 </article>

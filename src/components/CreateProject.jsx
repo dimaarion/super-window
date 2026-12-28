@@ -109,14 +109,15 @@ export default function CreateProject() {
 
 
     useEffect(() => {
-        whereId("Hardware", hardware.id).then((el) => {
-            const hardware = el.find((r) => r)
-            if(hardware.id){
+        console.log(hardware)
+        whereId("Hardware", hardware?.id).then((el) => {
+            const har = el.find((r) => r)
+            if(har?.id){
                 connection.select({
                     from: "HardwareSet",
                     where:{
                         id: {
-                            in:hardware.setId
+                            in:har.setId
                         }
                     }
                 }).then(function(results) {
@@ -143,14 +144,12 @@ export default function CreateProject() {
 
                             })[0]
                         })
-
                       let re =  element.reduce((acc, item) => {
-
                         return acc + (item.noColor + item.white)
                       }, 0)
                         setHard({...{},
                             accessories:hardware,
-                            price:re
+                            price:re * windows.sash.length
                         })
 
 
@@ -162,7 +161,7 @@ export default function CreateProject() {
             }
         })
 
-    }, [hardware]);
+    }, [hardware, windows.sash.length]);
 
 
 
