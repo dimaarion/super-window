@@ -58,8 +58,8 @@ export default function InsertItemsTable({accessories,id}){
                 Добавить
             </Button>:""}
         </div>
-        <div >
-            <Table className={"h-max-200 overflow-auto"}>
+        <div className={"h-max-[200px] overflow-auto"}>
+            <Table>
                 <TableHead>
                     <TableRow>
                         <TableHeadCell>Артикул</TableHeadCell>

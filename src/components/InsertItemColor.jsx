@@ -1,7 +1,10 @@
 import {Select} from "flowbite-react";
-import {useState} from "react";
+import {useEffect, useState} from "react";
+import {connection} from "../Db.js";
 
 export default function InsertItemColor({id}) {
+
+    const [colorId, setColorId] = useState(0);
     const [value, setValue] = useState(0);
     const type = [
         {
@@ -22,6 +25,28 @@ export default function InsertItemColor({id}) {
         },
     ]
 
+    useEffect(() => {
+        connection.select({
+            from: "InsertItems",
+            where: {
+                id: id
+            }
+        }).then(result => {
+            setValue(result[0].colorId)
+        });
+    }, [id]);
+
+    useEffect(() => {
+        connection.update({
+            in: "InsertItems",
+            set: {
+                colorId: parseInt(value.toString())
+            },
+            where: {
+                id: id,
+            }
+        })
+    }, [id, value]);
 
     return <>
         <Select value={value} color="myColor" className={"w-full"} onChange={(e) => {
